@@ -1,5 +1,5 @@
 /* Hamle service worker — offline cache for the whole app (incl. Stockfish WASM). */
-const VERSION = 'hamle-be0f77d114';
+const VERSION = 'hamle-e639b12c6b';
 const PRECACHE = ["./","assets/icons/apple-touch-icon.png","assets/icons/favicon.svg","assets/icons/icon-192.png","assets/icons/icon-512.png","assets/icons/maskable-512.png","assets/pieces/cburnett/bB.svg","assets/pieces/cburnett/bK.svg","assets/pieces/cburnett/bN.svg","assets/pieces/cburnett/bP.svg","assets/pieces/cburnett/bQ.svg","assets/pieces/cburnett/bR.svg","assets/pieces/cburnett/wB.svg","assets/pieces/cburnett/wK.svg","assets/pieces/cburnett/wN.svg","assets/pieces/cburnett/wP.svg","assets/pieces/cburnett/wQ.svg","assets/pieces/cburnett/wR.svg","config.js","css/app.css","css/gallery.css","data/openings.js","dist/hamle.js","dist/pieces.js","gt94-link.js","manifest.webmanifest","pieces.html","sw.js","vendor/stockfish/stockfish-19-lite-single.js","vendor/stockfish/stockfish-19-lite-single.wasm","index.html"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting()));
