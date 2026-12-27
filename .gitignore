@@ -1,0 +1,8 @@
+node_modules/
+android/build/
+android/keystore/
+release/
+*.jks
+*.keystore
+.DS_Store
+web/dist/*.map

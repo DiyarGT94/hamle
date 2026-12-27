@@ -1,0 +1,18 @@
+{
+  "name": "Hamle — Chess Coach",
+  "short_name": "Hamle",
+  "description": "Explainable chess coach: game review, alternative endings, opponent clone, training and a 3D studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F5F7",
+  "theme_color": "#1F56C3",
+  "lang": "tr",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

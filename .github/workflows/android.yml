@@ -1,0 +1,60 @@
+# Builds the Android package without Gradle. Started by hand (Actions → Android package → Run workflow) or by a tag such as v2.2.0.
+# To sign with your own key, add two repository secrets:
+#   ANDROID_KEYSTORE_BASE64    the keystore file as base64
+#   ANDROID_KEYSTORE_PASSWORD  its password
+# Without them the package gets a throwaway key: good for a try, not for updates, and it is not released.
+name: Android package
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Android build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends aapt apksigner dalvik-exchange zipalign android-sdk-platform-23 > /dev/null
+      - name: Web bundle
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Signing key
+        id: key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            mkdir -p android/keystore && echo "$KS_B64" | base64 -d > android/keystore/hamle-release.jks
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: bash android/build-apk.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Hamle-apk
+          path: release/Hamle.apk
+  release:
+    needs: apk
+    if: startsWith(github.ref, 'refs/tags/v') && needs.apk.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read      # to fetch the package built above
+      contents: write    # to create the release
+    steps:
+      - name: Attach to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n Hamle-apk
+          gh release create "$GITHUB_REF_NAME" Hamle.apk --title "Hamle $GITHUB_REF_NAME" --notes "Android package, signed with the project's own key. Copy it to the phone, open it and allow the installation."

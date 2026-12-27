@@ -1,0 +1,27 @@
+{
+  "name": "hamle-chess-coach",
+  "version": "2.2.0",
+  "description": "Hamle, an explainable chess coach that runs on the player's own device: game review, alternative endings, opponent clone, training and a 3D studio.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "author": "Diyar Öztürk",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "test": "node --test \"test/*.test.mjs\"",
+    "serve": "npx --yes http-server web -p 8080 -c-1",
+    "apk": "bash android/build-apk.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "homepage": "https://diyargt94.github.io/p/2026-12-hamle-chess-coach/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DiyarGT94/hamle.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
